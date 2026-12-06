@@ -1,0 +1,17 @@
+export { default as ArrowLeft } from './svg/ArrowLeft';
+export { default as ArrowRight } from './svg/ArrowRight';
+export { default as Calendar } from './svg/Calendar';
+export { default as Web } from './svg/Web';
+export { default as Phone } from './svg/Phone';
+export { default as WalkIn } from './svg/WalkIn';
+export { default as PersonalID } from './svg/PersonalID';
+export { default as Person } from './svg/Person';
+export { default as Clock } from './svg/Clock';
+export { default as Hourglass } from './svg/Hourglass';
+export { default as Plus } from './svg/Plus';
+export { default as Transfer } from './svg/Transfer';
+export { default as Card } from './svg/Card';
+export { default as KmMb } from './svg/Mb';
+export { default as Cash } from './svg/Cash';
+export { default as Voucher } from './svg/Voucher';
+export { default as Monitor } from './svg/Monitor';

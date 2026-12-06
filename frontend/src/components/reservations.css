@@ -1,0 +1,41 @@
+:root {
+}
+
+.reservation {
+    display: flex;
+    flex-direction: column;
+    margin-top: 5px;
+    border-radius: 15px;
+    background-color: #328ce0;
+    box-sizing: border-box;
+    padding: 1px 5px 5px 5px;
+    z-index: 100;
+    position: relative;
+}
+
+
+.reservation p {
+    font-weight: 500;
+    font-size: 16px;
+    color: #072138;
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reservation p div {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.reservation_row {
+    height: 22px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.littleRes {
+    height: 25px !important;
+}
