@@ -22,7 +22,7 @@ function App() {
   const [newResDurationHour, setNewResDurationHour] = useState("01");
   const [newResDurationMinute, setNewResDurationMinute] = useState("00");
   const [newResNote, setNewResNote] = useState("");
-  const [newResType, setNewResType] = useState("web");
+  const [newResType, setNewResType] = useState("1");
 // Wybieranie daty
   function previousDate() {
     const newDate = new Date(currentDate);
@@ -172,6 +172,7 @@ function App() {
       time: `${newResHour.padStart(2, "0")}:${newResMinute}`,
       duration: `${String(newResDurationHour).padStart(2, "0")}:${String(newResDurationMinute).padStart(2, "0")}:00`,
       note: newResNote,
+      type: newResType,
     };
 
     try {
@@ -214,9 +215,20 @@ function App() {
         <form className='add_reservation_section' onSubmit={handleAddReservation}>
         {/* Typ rezerwacji */}
           <div className='add_reservation-row'>
-            <icons.Web className={"clickable icon_choose"}/>
-            <icons.Phone className={"clickable icon_choose"}/>
-            <icons.WalkIn className={"clickable icon_choose"}/>
+            <icons.Web
+              className={`clickable icon_choose ${newResType === 1 ? "selected" : ""}`}
+              onClick={() => setNewResType(1)}
+            />
+
+            <icons.Phone
+              className={`clickable icon_choose ${newResType === 2 ? "selected" : ""}`}
+              onClick={() => setNewResType(2)}
+            />
+
+            <icons.WalkIn
+              className={`clickable icon_choose ${newResType === 3 ? "selected" : ""}`}
+              onClick={() => setNewResType(3)}
+            />
           </div>
         {/* Data rezerwacji */}
           <div className='add_reservation-row'>

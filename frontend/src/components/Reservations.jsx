@@ -69,7 +69,7 @@ function Reservation({
         '--grid-height': gridHeight,
     }}
         >
-            <p>
+            <div className='reservationRow'>
                 <div>
                     <icons.Person color={colors.textDarkBlue} height='16px' width='18px'/>
                     {amount}
@@ -81,12 +81,12 @@ function Reservation({
                 <div>
                     {ReservationType && <ReservationType color={colors.textDarkBlue} height='16px' width='18px'/>}
                 </div>
-            </p>
-            <p>
+            </div>
+            <div className='reservationRow'>
                 <div>
                     <icons.PersonalID color={colors.textDarkBlue} height='16px' width='18px'/>{client}
                 </div>
-            </p>
+            </div>
         </section>
     );
 };

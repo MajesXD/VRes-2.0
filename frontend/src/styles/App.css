@@ -98,6 +98,10 @@ panel svg {
             height: 24px;
         }
 
+        .icon_choose.selected {
+            color: #32BCE0 !important;
+        }
+
         .add_reservation-row:nth-of-type(7) {
             display: flex;
             align-items: center;

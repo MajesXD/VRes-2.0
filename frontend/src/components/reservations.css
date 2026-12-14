@@ -14,7 +14,7 @@
 }
 
 
-.reservation p {
+.reservationRow {
     font-weight: 500;
     font-size: 16px;
     color: #072138;
@@ -24,7 +24,7 @@
     gap: 10px;
 }
 
-.reservation p div {
+.reservationRow div {
     display: flex;
     align-items: center;
     gap: 3px;
