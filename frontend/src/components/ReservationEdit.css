@@ -1,0 +1,10 @@
+.reservationOpen {
+    height: 700px;
+    width: 700px;
+    background-color: rgb(0, 0, 0);
+    border: 5px solid #328ce0;
+    border-radius: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+    color: white;
+}

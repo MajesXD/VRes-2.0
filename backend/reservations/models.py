@@ -2,7 +2,7 @@ from django.db import models
 
 class Reservation(models.Model):
     type = models.IntegerField()
-    client = models.CharField(max_length=255)
+    client = models.CharField(max_length=255, blank=True)
     amount = models.IntegerField()
     date = models.DateField()
     time = models.TimeField()

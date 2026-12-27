@@ -3,12 +3,11 @@ import { useEffect, useState } from "react";
 import {colors} from "./assets/colors";
 import * as icons from './assets';
 import Reservation from './components/Reservations';
+import ReservationEdit from './components/ReservationEdit';
 import Calendar from "react-calendar";
 import 'react-calendar/dist/Calendar.css';
 // import reservationPlacement from "./utility/reservationPlacement";
 import GridCell from './components/GridCell';
-
-
 
 function App() {
   
@@ -23,6 +22,8 @@ function App() {
   const [newResDurationMinute, setNewResDurationMinute] = useState("00");
   const [newResNote, setNewResNote] = useState("");
   const [newResType, setNewResType] = useState("1");
+  const [selectedReservation, setSelectedReservation] = useState(null);
+
 // Wybieranie daty
   function previousDate() {
     const newDate = new Date(currentDate);
@@ -214,21 +215,32 @@ function App() {
 {/* Dodawanie rezwacji */}
         <form className='add_reservation_section' onSubmit={handleAddReservation}>
         {/* Typ rezerwacji */}
-          <div className='add_reservation-row'>
-            <icons.Web
-              className={`clickable icon_choose ${newResType === 1 ? "selected" : ""}`}
-              onClick={() => setNewResType(1)}
-            />
+          <div className='add_reservation-row '>
 
-            <icons.Phone
-              className={`clickable icon_choose ${newResType === 2 ? "selected" : ""}`}
-              onClick={() => setNewResType(2)}
-            />
+              <icons.Web
+                className={`clickable icon_choose`}
+                onClick={() => setNewResType(1)}
+                color={newResType === 1 ? "#328ce0" : "white"}
+              />
 
-            <icons.WalkIn
-              className={`clickable icon_choose ${newResType === 3 ? "selected" : ""}`}
-              onClick={() => setNewResType(3)}
-            />
+              <icons.Phone
+                className={`clickable icon_choose`}
+                onClick={() => setNewResType(2)}
+                color={newResType === 2 ? "#328ce0" : "white"}
+              />
+
+              <icons.WalkIn
+                className={`clickable icon_choose`}
+                onClick={() => setNewResType(3)}
+                color={newResType === 3 ? "#328ce0" : "white"}
+              />
+
+              <icons.Block
+                className={`clickable icon_choose`}
+                onClick={() => setNewResType(4)}
+                color={newResType === 4 ? "#328ce0" : "white"}
+              />
+
           </div>
         {/* Data rezerwacji */}
           <div className='add_reservation-row'>
@@ -418,13 +430,25 @@ function App() {
                   duration={reservation.duration}
                   note={reservation.note}
                   startHour={startHour}
+                  onClick={() => setSelectedReservation(reservation)}
               />
             ))}
             <ReservationsGrid currentDate={currentDate}/>
           </div>
         </main>
       </section>
+  {selectedReservation && (
+      <div className="modal_overlay" onClick={() => setSelectedReservation(null)}>
+          <div className="modal_content" onClick={(e) => e.stopPropagation()}>
+              <ReservationEdit
+                  reservation={selectedReservation}
+                  onClose={() => setSelectedReservation(null)}
+              />
+          </div>
+      </div>
+  )}
     </app>
+    
   )
 }
 

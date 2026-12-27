@@ -5,6 +5,19 @@ app {
     min-height: 100vh;
     height: 100%;
 }
+.modal_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal_content {
+    position: relative;
+}
 
 p {
     margin: 0;
@@ -69,7 +82,7 @@ panel svg {
         height: 35%;
         width: 240px;
         margin-top: 20px;
-        border: solid 1px #32BCE0;
+        border: solid 1px #328ce0;
         border-radius: 15px;
         display: flex;
         flex-direction: column;
@@ -96,10 +109,6 @@ panel svg {
 
         .icon_choose {
             height: 24px;
-        }
-
-        .icon_choose.selected {
-            color: #32BCE0 !important;
         }
 
         .add_reservation-row:nth-of-type(7) {
@@ -182,7 +191,7 @@ panel svg {
         .income_row_line::after {
             content: "";
             position: absolute;
-            border-bottom: 1px solid #32BCE0;
+            border-bottom: 1px solid #328ce0;
             width: 100%;
             align-self: flex-end;
         }

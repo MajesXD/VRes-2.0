@@ -15,3 +15,4 @@ export { default as KmMb } from './svg/Mb';
 export { default as Cash } from './svg/Cash';
 export { default as Voucher } from './svg/Voucher';
 export { default as Monitor } from './svg/Monitor';
+export { default as Block } from './svg/Block';

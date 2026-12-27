@@ -11,6 +11,14 @@
     padding: 1px 5px 5px 5px;
     z-index: 100;
     position: relative;
+    user-select: none;
+    cursor: pointer;
+}
+.reservation_blocked {
+    background-color: #3b4d64 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 

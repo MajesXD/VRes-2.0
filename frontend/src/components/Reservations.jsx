@@ -4,6 +4,7 @@ import * as icons from '../assets';
 
 
 function Reservation({
+    id,
     type,
     client,
     amount,
@@ -12,6 +13,7 @@ function Reservation({
     duration,
     note,
     startHour,
+    onClick,
 }) {
     // Wyliczanie kratki rozpoczęcia rezerwacji
     const reservationHour = Number(time.split(":")[0]);
@@ -53,11 +55,11 @@ function Reservation({
         1: icons.Web,
         2: icons.Phone,
         3: icons.WalkIn,
+        4: icons.Block,
     };
     const ReservationType = reservationTypes[Number(type)];
-
     return (
-        <section className={`reservation ${extraClass}`}
+        <section onClick={onClick} className={`reservation ${extraClass} ${type === 4 ? "reservation_blocked" : ""}`}
         style={{
         gridRowEnd: `span ${gridHeight}`,
         gridRowStart: gridRow, 
@@ -67,8 +69,10 @@ function Reservation({
         '--grid-start': gridStart,
         '--amount': amount,
         '--grid-height': gridHeight,
-    }}
+        }}
         >
+            {[1, 2, 3].includes(type) && (
+            <>
             <div className='reservationRow'>
                 <div>
                     <icons.Person color={colors.textDarkBlue} height='16px' width='18px'/>
@@ -84,9 +88,19 @@ function Reservation({
             </div>
             <div className='reservationRow'>
                 <div>
-                    <icons.PersonalID color={colors.textDarkBlue} height='16px' width='18px'/>{client}
+                    <icons.PersonalID color={colors.textDarkBlue} height='16px' width='18px'/>
+                    {client}
                 </div>
             </div>
+            </>
+            )}
+            {[4].includes(type) && (
+            <>
+            <div className='reservation_blocked'>
+                {ReservationType && <ReservationType color={colors.textDarkBlue} height='32px' width='38px'/>}
+            </div>
+            </>
+            )}
         </section>
     );
 };
